@@ -1,7 +1,7 @@
 namespace vcs_tree;
 
 import std;
-import .internal.core;
+import .internal.vcs_tree_core;
 
 struct TreeEntry {
     ok:      bool = false,
@@ -18,10 +18,10 @@ fn tree_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn walk_tree(mode: i64, name: const u8[:]) -> TreeEntry {
-    if !core::valid_mode(mode) {
+    if !vcs_tree_core::valid_mode(mode) {
         return TreeEntry { ok: false, rc: 1, .. };
     }
-    if !core::safe_entry_name(name) {
+    if !vcs_tree_core::safe_entry_name(name) {
         return TreeEntry { ok: false, rc: 2, .. };
     }
     return TreeEntry { ok: true, rc: 0, is_dir: mode == 40000, is_exec: mode == 100755 };
